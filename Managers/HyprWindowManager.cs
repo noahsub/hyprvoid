@@ -1,0 +1,126 @@
+using System.Collections.Generic;
+using HyprVoid.Entities;
+using Newtonsoft.Json.Linq;
+
+namespace HyprVoid.Managers;
+
+public static class HyprWindowManager
+{
+    public static string GetWindowAddress()
+    {
+        // Get the information of the currently active window
+        var output = ProcessManager.RunCommand("hyprctl", ["activewindow", "-j"], true);
+        
+        // If there is no output simply return empty string
+        if (output == "")
+        {
+            return "";
+        }
+        
+        // Read the output in JSON format
+        var activeWindow = JObject.Parse(output);
+        // Get the address
+        var address = activeWindow["address"];
+
+        // If the address does not exist return the empty string
+        if (address is null)
+        {
+            return "";
+        }
+
+        // Check if the address starts with 0x, if so return it, otherwise prefix the address with 0x and return it
+        var addressStr = address.ToString();
+        if (addressStr.StartsWith("0x"))
+        {
+            return addressStr;
+        }
+
+        return "0x" + address;
+    }
+
+    public static string GetWindowTitle()
+    {
+        // Get the information of the currently active window
+        var output = ProcessManager.RunCommand("hyprctl", ["activewindow", "-j"], true);
+        
+        // If there is no output simply return empty string
+        if (output == "")
+        {
+            return "";
+        }
+        
+        // Read the output in JSON format
+        var activeWindow = JObject.Parse(output);
+        // Get the title
+        var title = activeWindow["title"];
+
+        // Return the title as a string or simply the empty string if it does not exist
+        return title is null ? "" : title.ToString();
+    }
+
+    public static string GetWindowThumbnail(string windowAddress)
+    {
+        // Get the path to the OS' temporary directory
+        var tempPath = System.IO.Path.GetTempPath();
+        
+        // Create the path to the window thumbnail based on its address
+        var thumbnailFileName = $"{windowAddress}.png";
+        var thumbnailFilePath = System.IO.Path.Combine(tempPath, thumbnailFileName);
+        
+        // Capture the thumbnail using hyprshot
+        ProcessManager.RunCommand("hyprshot", ["-m", "window", "-m", "active", "-s", "-o", tempPath, "-f", thumbnailFileName ]);
+        
+        return thumbnailFilePath;
+    }
+    
+    public static void Minimize(HyprWindow window)
+    {
+        var address = window.Address;
+        ProcessManager.RunCommand("hyprctl", ["dispatch", "movetoworkspacesilent", $"special:hyprvoid,address:{address}"]);
+    }
+    
+    public static void Restore(HyprWindow window)
+    {
+        return;
+    }
+
+    public static List<HyprWindow> GetVoidWindows()
+    {
+        var windows = new List<HyprWindow>();
+        
+        var output = ProcessManager.RunCommand("hyprctl", ["clients", "-j"], true);
+        var clients = JArray.Parse(output);
+
+        foreach (JToken client in clients)
+        {
+            // Get the workspace name, if it doesn't exist set it to the empty string
+            var workspaceName = client["workspace"]?["name"]?.ToString() ?? "";
+            
+            // If not the hyprvoid workspace continue
+            if (workspaceName == "" || workspaceName != "special:hyprvoid")
+            {
+                continue;
+            }
+            
+            // Get the address and title, if they don't exist set them to the empty string
+            var address = client["address"]?.ToString() ?? "";
+            var title = client["title"]?.ToString() ?? "";
+
+            // If invalid address continue
+            if (address == "")
+            {
+                continue;
+            }
+            
+            // Get the thumbnail path
+            var tempPath = System.IO.Path.GetTempPath();
+            var thumbnailFileName = $"{address}.png";
+            var thumbnailFilePath = System.IO.Path.Combine(tempPath, thumbnailFileName);
+            
+            // Create a HyprWindow object and add it to the list of windows
+            windows.Add(new HyprWindow(address, title, thumbnailFilePath));
+        }
+
+        return windows;
+    }
+}
