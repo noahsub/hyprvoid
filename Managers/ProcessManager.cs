@@ -6,6 +6,11 @@ namespace HyprVoid.Managers;
 
 public static class ProcessManager
 {
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// RUNNING COMMANDS
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    // Runs a program with a given list of arguments with the option to return its output.
     public static string RunCommand(string program, List<string> arguments, bool output=false)
     {
         // No reason program should be invoking programs outside from this established set
@@ -41,7 +46,7 @@ public static class ProcessManager
         }
 
         // If the invoked program hangs, or is simply running for too long, terminate it
-        if (!process.WaitForExit(1000))
+        if (!process.WaitForExit(2000))
         {
             process.Kill();
             return "";

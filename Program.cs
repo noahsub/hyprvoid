@@ -1,7 +1,5 @@
 ﻿using Avalonia;
 using System;
-using System.Diagnostics;
-using Avalonia.Controls.Primitives;
 using HyprVoid.Entities;
 using HyprVoid.Managers;
 
@@ -15,6 +13,7 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // If the program is called with the minimize flag, then minimize the current window
         if (args.Contains("--minimize"))
         {
             var title = HyprWindowManager.GetWindowTitle();
@@ -24,6 +23,7 @@ class Program
             HyprWindowManager.Minimize(window);
         }
 
+        // Start the application window selection UI
         else
         {
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);

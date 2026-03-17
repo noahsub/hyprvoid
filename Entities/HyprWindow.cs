@@ -2,7 +2,7 @@ namespace HyprVoid.Entities;
 
 public class HyprWindow(string address, string title, string thumbnail)
 {
-    public string Address = address;
-    public string Title = title;
-    public string Thumbnail = thumbnail;
+    public readonly string Address = address;
+    public readonly string Title = title;
+    public readonly string Thumbnail = thumbnail;
 }

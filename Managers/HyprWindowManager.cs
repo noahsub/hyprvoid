@@ -6,6 +6,11 @@ namespace HyprVoid.Managers;
 
 public static class HyprWindowManager
 {
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// CURRENT (ACTIVE) WINDOW
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    // Get the address of the current window.
     public static string GetWindowAddress()
     {
         // Get the information of the currently active window
@@ -38,6 +43,7 @@ public static class HyprWindowManager
         return "0x" + address;
     }
 
+    // Get the class + title of the current window.
     public static string GetWindowTitle()
     {
         // Get the information of the currently active window
@@ -53,11 +59,13 @@ public static class HyprWindowManager
         var activeWindow = JObject.Parse(output);
         // Get the title
         var title = activeWindow["title"];
+        var program = activeWindow["class"];
 
         // Return the title as a string or simply the empty string if it does not exist
-        return title is null ? "" : title.ToString();
+        return $"{(program?.ToString() ?? "")} - {title?.ToString() ?? ""}";
     }
 
+    // Take a screenshot of the current window.
     public static string GetWindowThumbnail(string windowAddress)
     {
         // Get the path to the OS' temporary directory
@@ -73,17 +81,25 @@ public static class HyprWindowManager
         return thumbnailFilePath;
     }
     
+    // Minimize the current window by sending it to the hyprvoid workspace.
     public static void Minimize(HyprWindow window)
     {
         var address = window.Address;
         ProcessManager.RunCommand("hyprctl", ["dispatch", "movetoworkspacesilent", $"special:hyprvoid,address:{address}"]);
     }
     
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    /// MINIMIZED WINDOWS
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    // Bring a window from the hyprvoid workspace to the current workspace.
     public static void Restore(HyprWindow window)
     {
-        return;
+        var address = window.Address;
+        ProcessManager.RunCommand("hyprctl", ["dispatch", "movetoworkspace", $"+0,address:{address}"]);
     }
 
+    // List the windows that have been minimized to the hyprvoid workspace.
     public static List<HyprWindow> GetVoidWindows()
     {
         var windows = new List<HyprWindow>();
@@ -104,7 +120,7 @@ public static class HyprWindowManager
             
             // Get the address and title, if they don't exist set them to the empty string
             var address = client["address"]?.ToString() ?? "";
-            var title = client["title"]?.ToString() ?? "";
+            var title = $"{client["class"]?.ToString() ?? ""} - {client["title"]?.ToString() ?? ""}";
 
             // If invalid address continue
             if (address == "")

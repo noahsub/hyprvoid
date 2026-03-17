@@ -20,4 +20,8 @@
         </PackageReference>
         <PackageReference Include="Newtonsoft.Json" Version="13.0.5-beta1" />
     </ItemGroup>
+
+    <ItemGroup>
+      <None Remove="Assets\Images\disk.png" />
+    </ItemGroup>
 </Project>

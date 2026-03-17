@@ -1,0 +1,47 @@
+<UserControl
+    d:DesignHeight="100"
+    d:DesignWidth="500"
+    mc:Ignorable="d"
+    x:Class="HyprVoid.Controls.HyprWindowControl"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid
+        PointerEntered="InputElement_OnPointerEntered"
+        PointerExited="InputElement_OnPointerExited"
+        PointerPressed="InputElement_OnPointerPressed">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="10" />
+        </Grid.ColumnDefinitions>
+        <Rectangle
+            Fill="#24252b"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            RadiusX="10"
+            RadiusY="10"
+            x:Name="BackgroundRectangle" />
+        <Border
+            ClipToBounds="True"
+            CornerRadius="10"
+            Grid.Column="0"
+            Margin="10">
+            <Image
+                Height="75"
+                Stretch="UniformToFill"
+                VerticalAlignment="Center"
+                x:Name="Thumbnail" />
+        </Border>
+        <TextBlock
+            Foreground="GhostWhite"
+            Grid.Column="1"
+            HorizontalAlignment="Left"
+            Margin="10,0,0,0"
+            Text="Program"
+            TextTrimming="CharacterEllipsis"
+            VerticalAlignment="Center"
+            x:Name="Title" />
+    </Grid>
+</UserControl>
