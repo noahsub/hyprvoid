@@ -1,3 +1,10 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// HyprWindowControl.axaml.cs
+// Visually represents minimized windows and handles restoring them.
+//
+// Copyright (C) 2026 noahsub <https://github.com/noahsub>
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using Avalonia.Controls;
@@ -11,10 +18,6 @@ namespace HyprVoid.Controls;
 
 public partial class HyprWindowControl : UserControl
 {
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    /// HYPRWINDOW CLASS
-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
     public required HyprWindow HyprWindow;
     
     [SetsRequiredMembers]
@@ -26,7 +29,8 @@ public partial class HyprWindowControl : UserControl
         Title.Text = window.Title;
         // Open the image as a stream and decode it to a lower width to reduce memory usage
         using var stream = File.OpenRead(window.Thumbnail);
-        var thumbnailBitmap = Bitmap.DecodeToWidth(stream, 100);
+        var imageSize = Avalonia.Application.Current?.Resources["Image.Size"] as double? ?? 200;
+        var thumbnailBitmap = Bitmap.DecodeToWidth(stream, (int)imageSize);
         Thumbnail.Source = thumbnailBitmap;
     }
 
@@ -56,7 +60,11 @@ public partial class HyprWindowControl : UserControl
     // Set the background colour of the control to indicate if it is selected or not.
     public void SetSelected(bool isSelected)
     {
-        BackgroundRectangle.Fill = new SolidColorBrush(isSelected ? Colors.SlateGray : Color.FromArgb(255, 36, 37, 43));
+        var selectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.SelectedBackground"];
+        var unselectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.Background"];
+
+        // Fill background with fallback values
+        BackgroundRectangle.Fill = isSelected ? (selectedBackground ?? Brushes.SlateGray) : (unselectedBackground ?? Brushes.Black);
     }
     
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -72,14 +80,16 @@ public partial class HyprWindowControl : UserControl
     // Highlight the control if the pointer enters it.
     private void InputElement_OnPointerEntered(object? sender, PointerEventArgs e)
     {
-        var selectedColour = Colors.SlateGray;
-        BackgroundRectangle.Fill = new SolidColorBrush(selectedColour);
+        // var selectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.SelectedBackground"];
+        // BackgroundRectangle.Fill = selectedBackground;
+        SetSelected(true);
     }
 
     // Remove highlight from the control if the pointer exits it.
     private void InputElement_OnPointerExited(object? sender, PointerEventArgs e)
     {
-        var originalColour = Color.FromArgb(255, 36, 37, 43);
-        BackgroundRectangle.Fill = new SolidColorBrush(originalColour);
+        // var unselectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.Background"];
+        // BackgroundRectangle.Fill = unselectedBackground;
+        SetSelected(false);
     }
 }

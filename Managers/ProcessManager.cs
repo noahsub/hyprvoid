@@ -1,3 +1,10 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// ProcessManager.cs
+// Manages process execution and process output capture.
+//
+// Copyright (C) 2026 noahsub <https://github.com/noahsub>
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -14,7 +21,7 @@ public static class ProcessManager
     public static string RunCommand(string program, List<string> arguments, bool output=false)
     {
         // No reason program should be invoking programs outside from this established set
-        var allowedPrograms = new HashSet<string>() { "hyprctl", "hyprshot" };
+        var allowedPrograms = new HashSet<string>() { "hyprctl", "hyprshot", "grim" };
         if (!allowedPrograms.Contains(program))
         {
             return "";
@@ -40,7 +47,7 @@ public static class ProcessManager
         {
             process.Start();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return "";
         }

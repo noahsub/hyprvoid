@@ -1,5 +1,14 @@
-﻿using Avalonia;
+﻿////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Program.cs
+// Application entry point
+//
+// Modified Avalonia template
+// Copyright (C) 2026 noahsub <https://github.com/noahsub>
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+using Avalonia;
 using System;
+using System.Reflection;
 using HyprVoid.Entities;
 using HyprVoid.Managers;
 
@@ -14,13 +23,36 @@ class Program
     public static void Main(string[] args)
     {
         // If the program is called with the minimize flag, then minimize the current window
-        if (args.Contains("--minimize"))
+        if (args.Contains("--minimize") || args.Contains("-m"))
         {
             var title = HyprWindowManager.GetWindowTitle();
             var address = HyprWindowManager.GetWindowAddress();
             var thumbnail = HyprWindowManager.GetWindowThumbnail(address);
             var window = new HyprWindow(address, title, thumbnail);
             HyprWindowManager.Minimize(window);
+        }
+        
+        // Show usage
+        else if (args.Contains("--help") || args.Contains("-h"))
+        {
+            Console.WriteLine("""
+                              Usage: hyprvoid [OPTIONS]
+
+                              Options:
+                                -h, --help        Show this help message
+                                -v, --version     Show version information
+                                -m, --minimize    Move the current window to the hyprvoid workspace
+                              """);
+        }
+        
+        // Show version
+        else if (args.Contains("--version") || args.Contains("-v"))
+        {
+            var version = typeof(Program).Assembly
+                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+                .InformationalVersion;
+            version = version?.Split('+')[0];
+            Console.WriteLine($"hyprvoid version {version}");
         }
 
         // Start the application window selection UI

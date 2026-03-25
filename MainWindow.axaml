@@ -1,14 +1,15 @@
+<!-- Copyright (C) 2026 noahsub <https://github.com/noahsub> -->
 <Window
-    Background="#1a1b1f"
+    Background="{DynamicResource Window.Background}"
     CanResize="False"
     Focusable="True"
     KeyDown="MainWindow_OnKeyDown"
-    MaxHeight="600"
+    MaxHeight="{DynamicResource Window.Height}"
     SizeToContent="Height"
     SystemDecorations="None"
     Title="HyprVoid"
     Topmost="True"
-    Width="500"
+    Width="{DynamicResource Window.Width}"
     WindowStartupLocation="CenterScreen"
     d:DesignHeight="600"
     d:DesignWidth="500"
@@ -19,13 +20,12 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Grid>
+    <Grid Margin="{DynamicResource Window.Border}">
         <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
             <StackPanel
-                Margin="20"
                 Orientation="Vertical"
                 PointerMoved="VoidWindowStackPanel_OnPointerMoved"
-                Spacing="10"
+                Spacing="{DynamicResource Item.Spacing}"
                 x:Name="VoidWindowStackPanel" />
         </ScrollViewer>
     </Grid>

@@ -1,7 +1,15 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// MainWindow.xaml.cs
+// Main window of the application responsible for restoring windows stored in the hyprvoid workspace.
+//
+// Copyright (C) 2026 noahsub <https://github.com/noahsub>
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Input;
 using HyprVoid.Controls;
-using HyprVoid.Managers;
+using HyprVoid.Entities;
 
 namespace HyprVoid;
 
@@ -13,12 +21,11 @@ public partial class MainWindow : Window
     
     private int _selectedIndex;
     
-    public MainWindow() 
+    public MainWindow(List<HyprWindow> windows)
     {
         InitializeComponent();
      
         // Get the information about the windows in the hyprvoid workspace and add them to the VoidWindowStackPanel
-        var windows = HyprWindowManager.GetVoidWindows();
         foreach (var window in windows)
         {
             VoidWindowStackPanel.Children.Add(new HyprWindowControl(window));
