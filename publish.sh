@@ -1,0 +1,1 @@
+dotnet publish -c Release -r linux-x64 --self-contained true /p:PublishAot=true /p:StripSymbols=true /p:OptimizationPreference=Size /p:PublishSingleFile=true

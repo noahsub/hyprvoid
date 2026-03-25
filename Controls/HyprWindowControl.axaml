@@ -1,3 +1,4 @@
+<!-- Copyright (C) 2026 noahsub <https://github.com/noahsub> -->
 <UserControl
     d:DesignHeight="100"
     d:DesignWidth="500"
@@ -12,30 +13,33 @@
         PointerExited="InputElement_OnPointerExited"
         PointerPressed="InputElement_OnPointerPressed">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="100" />
+            <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
             <ColumnDefinition Width="10" />
         </Grid.ColumnDefinitions>
         <Rectangle
-            Fill="#24252b"
+            Fill="{DynamicResource Item.Background}"
             Grid.Column="0"
             Grid.ColumnSpan="3"
-            RadiusX="10"
-            RadiusY="10"
+            RadiusX="{DynamicResource Item.Radius}"
+            RadiusY="{DynamicResource Item.Radius}"
             x:Name="BackgroundRectangle" />
         <Border
             ClipToBounds="True"
-            CornerRadius="10"
+            CornerRadius="{DynamicResource Image.Radius}"
             Grid.Column="0"
-            Margin="10">
+            Margin="{DynamicResource Image.Border}">
             <Image
-                Height="75"
+                Height="{DynamicResource Image.Size}"
                 Stretch="UniformToFill"
                 VerticalAlignment="Center"
+                Width="{DynamicResource Image.Size}"
                 x:Name="Thumbnail" />
         </Border>
         <TextBlock
-            Foreground="GhostWhite"
+            FontFamily="{DynamicResource Item.FontFamily}"
+            FontSize="{DynamicResource Item.FontSize}"
+            Foreground="{DynamicResource Item.Foreground}"
             Grid.Column="1"
             HorizontalAlignment="Left"
             Margin="10,0,0,0"

@@ -1,4 +1,13 @@
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// HyprWindowManager.cs
+// Manages window operations such as retrieving metadata, minimizing, and restoring windows.
+//
+// Copyright (C) 2026 noahsub <https://github.com/noahsub>
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using HyprVoid.Entities;
 using Newtonsoft.Json.Linq;
 
@@ -65,8 +74,9 @@ public static class HyprWindowManager
         return $"{(program?.ToString() ?? "")} - {title?.ToString() ?? ""}";
     }
 
-    // Take a screenshot of the current window.
-    public static string GetWindowThumbnail(string windowAddress)
+    // Take a screenshot of the current window (hyprshot implementation).
+    [Obsolete("Use GetWindowThumbnail instead. Uses grim instead of hyprshot because it is much faster.")]
+    public static string GetWindowThumbnailHyprshot(string windowAddress)
     {
         // Get the path to the OS' temporary directory
         var tempPath = System.IO.Path.GetTempPath();
@@ -78,6 +88,41 @@ public static class HyprWindowManager
         // Capture the thumbnail using hyprshot
         ProcessManager.RunCommand("hyprshot", ["-m", "window", "-m", "active", "-s", "-o", tempPath, "-f", thumbnailFileName ]);
         
+        return thumbnailFilePath;
+    }
+    
+    // Take a screenshot of the current window (grim implementation)
+    public static string GetWindowThumbnail(string windowAddress)
+    {
+        // Get the path to the OS' temporary directory
+        var tempPath = System.IO.Path.GetTempPath();
+    
+        // Create the path to the window thumbnail based on its address
+        var thumbnailFilePath = System.IO.Path.Combine(tempPath, $"{windowAddress}.png");
+    
+        // Get active windows from Hyprland
+        var output = ProcessManager.RunCommand("hyprctl", ["clients", "-j"], true);
+        
+        // If there is no output simply return empty string
+        if (output == "")
+        {
+            return "";
+        }
+        
+        // Get information about all windows
+        var clients = string.IsNullOrWhiteSpace(output) ? new JArray() : JArray.Parse(output);
+    
+        // Find target window
+        var window = clients.OfType<JObject>().FirstOrDefault(window => (string?)window["address"] == windowAddress);
+    
+        // Determine geometry of window to pass into grim
+        var position = (JArray?)window?["at"];
+        var size = (JArray?)window?["size"];
+        var geometry = $"{position![0]},{position![1]} {size![0]}x{size![1]}";
+        
+        // Capture the thumbnail using grim
+        ProcessManager.RunCommand("grim", ["-g", geometry, thumbnailFilePath]);
+    
         return thumbnailFilePath;
     }
     
