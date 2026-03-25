@@ -19,11 +19,11 @@ namespace HyprVoid.Controls;
 public partial class HyprWindowControl : UserControl
 {
     public required HyprWindow HyprWindow;
-    
+
     [SetsRequiredMembers]
     public HyprWindowControl(HyprWindow window)
     {
-        // Initialize the control's elements using the window's title and thumbnail 
+        // Initialize the control's elements using the window's title and thumbnail
         HyprWindow = window;
         InitializeComponent();
         Title.Text = window.Title;
@@ -37,18 +37,18 @@ public partial class HyprWindowControl : UserControl
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// SELECTION
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     // Restore the selected window.
     public void Select()
     {
         // Bring the selected window from the hyprvoid workspace to the current workspace
         HyprWindowManager.Restore(HyprWindow);
-        
+
         // Remove the associated control from the parent stack panel
         if (Parent is StackPanel parentPanel)
         {
             parentPanel.Children.Remove(this);
-            
+
             // Close the window
             if (TopLevel.GetTopLevel(parentPanel) is Window window)
             {
@@ -56,17 +56,21 @@ public partial class HyprWindowControl : UserControl
             }
         }
     }
-    
+
     // Set the background colour of the control to indicate if it is selected or not.
     public void SetSelected(bool isSelected)
     {
-        var selectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.SelectedBackground"];
-        var unselectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.Background"];
+        var selectedBackground = (IBrush?)
+            Avalonia.Application.Current?.Resources["Item.SelectedBackground"];
+        var unselectedBackground = (IBrush?)
+            Avalonia.Application.Current?.Resources["Item.Background"];
 
         // Fill background with fallback values
-        BackgroundRectangle.Fill = isSelected ? (selectedBackground ?? Brushes.SlateGray) : (unselectedBackground ?? Brushes.Black);
+        BackgroundRectangle.Fill = isSelected
+            ? (selectedBackground ?? Brushes.SlateGray)
+            : (unselectedBackground ?? Brushes.Black);
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// EVENTS
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

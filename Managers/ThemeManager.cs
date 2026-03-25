@@ -26,7 +26,7 @@ public static class ThemeManager
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// LOAD THEME
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     public static void Load(string? name)
     {
         // If there is no theme specified, apply the default theme and return
@@ -35,15 +35,16 @@ public static class ThemeManager
             ApplyDefaultTheme();
             return;
         }
-        
+
         // Validate the config name
-        if (!ValidateConfigName(name)) return;
-        
-        // Build the theme path 
+        if (!ValidateConfigName(name))
+            return;
+
+        // Build the theme path
         var homeDirPath = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var themesDirPath = Path.Combine(homeDirPath, ".config", "hyprvoid", "themes");
         var themePath = Path.Combine(themesDirPath, name + ".json");
-        
+
         // If the file does not exist
         if (!File.Exists(themePath))
         {
@@ -51,19 +52,20 @@ public static class ThemeManager
             return;
         }
 
-        // There is no reason a simple config file should exceed 10KB in size 
-        if (FileManager.GetFileSize(themePath) > 10 * 1024) return;
-        
+        // There is no reason a simple config file should exceed 10KB in size
+        if (FileManager.GetFileSize(themePath) > 10 * 1024)
+            return;
+
         // Parse the json and apply the theme
         try
         {
             var jsonTheme = File.ReadAllText(themePath);
             var theme = JObject.Parse(jsonTheme);
-            
+
             var windowTheme = theme["window"];
             var itemTheme = theme["item"];
             var imageTheme = theme["image"];
-            
+
             // Apply themes, if they are not defined, then use default theme values
             ApplyWindowTheme(windowTheme ?? new JObject());
             ApplyItemTheme(itemTheme ?? new JObject());
@@ -86,7 +88,7 @@ public static class ThemeManager
         ApplyItemTheme(new JObject());
         ApplyImageTheme(new JObject());
     }
-    
+
     private static void ApplyImageTheme(JToken imageConfig)
     {
         ApplySize("Image.Size", imageConfig["size"], DefaultTheme.Image.Size);
@@ -96,9 +98,27 @@ public static class ThemeManager
 
     private static void ApplyItemTheme(JToken itemConfig)
     {
-        ApplyColour("Item.Background", itemConfig["background"], itemConfig["background_opacity"], DefaultTheme.Item.Background, DefaultTheme.Item.BackgroundOpacity);
-        ApplyColour("Item.SelectedBackground", itemConfig["selected_background"], itemConfig["selected_background_opacity"], DefaultTheme.Item.SelectedBackground, DefaultTheme.Item.SelectedBackgroundOpacity);
-        ApplyColour("Item.Foreground", itemConfig["foreground"], null, DefaultTheme.Item.Foreground, 1.0);
+        ApplyColour(
+            "Item.Background",
+            itemConfig["background"],
+            itemConfig["background_opacity"],
+            DefaultTheme.Item.Background,
+            DefaultTheme.Item.BackgroundOpacity
+        );
+        ApplyColour(
+            "Item.SelectedBackground",
+            itemConfig["selected_background"],
+            itemConfig["selected_background_opacity"],
+            DefaultTheme.Item.SelectedBackground,
+            DefaultTheme.Item.SelectedBackgroundOpacity
+        );
+        ApplyColour(
+            "Item.Foreground",
+            itemConfig["foreground"],
+            null,
+            DefaultTheme.Item.Foreground,
+            1.0
+        );
         ApplySize("Item.Radius", itemConfig["radius"], DefaultTheme.Item.Radius);
         ApplySize("Item.Spacing", itemConfig["spacing"], DefaultTheme.Item.Spacing);
         ApplyFontFamily("Item.FontFamily", itemConfig["font_family"], DefaultTheme.Item.FontFamily);
@@ -107,14 +127,26 @@ public static class ThemeManager
 
     private static void ApplyWindowTheme(JToken windowConfig)
     {
-        ApplyColour("Window.Background", windowConfig["background"], windowConfig["opacity"], DefaultTheme.Window.Background, DefaultTheme.Window.Opacity);
+        ApplyColour(
+            "Window.Background",
+            windowConfig["background"],
+            windowConfig["opacity"],
+            DefaultTheme.Window.Background,
+            DefaultTheme.Window.Opacity
+        );
         ApplySize("Window.Radius", windowConfig["radius"], DefaultTheme.Window.Radius);
         ApplyThickness("Window.Border", windowConfig["border"], DefaultTheme.Window.Border);
         ApplySize("Window.Width", windowConfig["width"], DefaultTheme.Window.Width);
         ApplySize("Window.Height", windowConfig["height"], DefaultTheme.Window.Height);
     }
-    
-    public static void ApplyColour(string resource, JToken? colour, JToken? opacity, string fallbackColour, double fallbackOpacity)
+
+    public static void ApplyColour(
+        string resource,
+        JToken? colour,
+        JToken? opacity,
+        string fallbackColour,
+        double fallbackOpacity
+    )
     {
         // Assertions:
         // - fallbackColour and fallbackOpacity are sourced directly from the default theme
@@ -122,19 +154,16 @@ public static class ThemeManager
 
         bool colourValid = ValidateColour(colour);
         bool opacityValid = ValidateOpacity(opacity);
-        
+
         // If both colour and opacity are valid, generate a brush combining both
         if (colourValid && opacityValid)
             Resources[resource] = GenerateBrush((string)colour!, (double)opacity!);
-        
         // If only colour is valid, generate a brush with the colour and fallback opacity
         else if (colourValid && !opacityValid)
             Resources[resource] = GenerateBrush((string)colour!, fallbackOpacity);
-        
         // If only opacity is valid, generate a brush with the opacity and fallback colour
         else if (!colourValid && opacityValid)
             Resources[resource] = GenerateBrush(fallbackColour, (double)opacity!);
-
         // Otherwise, generate a brush using the fallback colour and the fallback opacity
         else
             Resources[resource] = GenerateBrush(fallbackColour, fallbackOpacity);
@@ -145,7 +174,7 @@ public static class ThemeManager
         // Assertions:
         // - fallbackSize is sourced directly from the default theme
         // - default theme contains only valid values as it is hardcoded and read only (immutable)
-        
+
         if (ValidateSize(size))
             Resources[resource] = (double)size!;
         else
@@ -157,14 +186,18 @@ public static class ThemeManager
         // Assertions:
         // - fallbackThickness is sourced directly from the default theme
         // - default theme contains only valid values as it is hardcoded and read only (immutable)
-        
+
         if (ValidateSize(thickness))
             Resources[resource] = new Thickness((double)thickness!);
         else
             Resources[resource] = new Thickness(fallbackThickness);
     }
 
-    public static void ApplyFontFamily(string resource, JToken? fontFamily, string fallbackFontFamily)
+    public static void ApplyFontFamily(
+        string resource,
+        JToken? fontFamily,
+        string fallbackFontFamily
+    )
     {
         // Assertions:
         // - fallbackFontFamily is sourced directly from the default theme
@@ -176,18 +209,22 @@ public static class ThemeManager
             Resources[resource] = new FontFamily(fallbackFontFamily);
     }
 
-    public static void ApplyCornerRadius(string resource, JToken? cornerRadius, double fallbackCornerRadius)
+    public static void ApplyCornerRadius(
+        string resource,
+        JToken? cornerRadius,
+        double fallbackCornerRadius
+    )
     {
         // Assertions:
         // - fallbackCornerRadius is sourced directly from the default theme
         // - default theme contains only valid values as it is hardcoded and read only (immutable)
-        
+
         if (ValidateSize(cornerRadius))
             Resources[resource] = new CornerRadius((double)cornerRadius!);
         else
             Resources[resource] = new CornerRadius(fallbackCornerRadius);
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// VALIDATION
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -196,52 +233,65 @@ public static class ThemeManager
     {
         return ConfigNameRegex.IsMatch(name);
     }
-    
+
     public static bool ValidateColour(JToken? colour)
     {
-        if (colour is null) return false;
-        if (colour.Type is not JTokenType.String) return false;
+        if (colour is null)
+            return false;
+        if (colour.Type is not JTokenType.String)
+            return false;
         var colourStr = colour.ToString();
-        
-        if (colourStr.Length != 7) return false;
-        if (!ColourRegexRgb.IsMatch(colourStr)) return false;
+
+        if (colourStr.Length != 7)
+            return false;
+        if (!ColourRegexRgb.IsMatch(colourStr))
+            return false;
         return true;
     }
 
     public static bool ValidateOpacity(JToken? opacity)
     {
-        if (opacity is null) return false;
-        if (opacity.Type is not (JTokenType.Float or JTokenType.Integer)) return false;
+        if (opacity is null)
+            return false;
+        if (opacity.Type is not (JTokenType.Float or JTokenType.Integer))
+            return false;
         var opacityNumeric = opacity.Value<double>();
-        
-        if (opacityNumeric < 0.0 || opacityNumeric > 1.0) return false;
+
+        if (opacityNumeric < 0.0 || opacityNumeric > 1.0)
+            return false;
         return true;
     }
 
     public static bool ValidateSize(JToken? size)
     {
-        if (size is null) return false;
-        if (size.Type is not (JTokenType.Float or JTokenType.Integer)) return false;
+        if (size is null)
+            return false;
+        if (size.Type is not (JTokenType.Float or JTokenType.Integer))
+            return false;
         var sizeNumeric = size.Value<double>();
-        
-        if (sizeNumeric < 0.0 || sizeNumeric > 10000.0) return false;
+
+        if (sizeNumeric < 0.0 || sizeNumeric > 10000.0)
+            return false;
         return true;
     }
 
     public static bool ValidateFontFamily(JToken? fontFamily)
     {
-        if (fontFamily is null) return false;
-        if (fontFamily.Type is not JTokenType.String) return false;
+        if (fontFamily is null)
+            return false;
+        if (fontFamily.Type is not JTokenType.String)
+            return false;
         var fontFamilyStr = fontFamily.ToString();
-        
-        if (fontFamilyStr.Length < 1 || fontFamilyStr.Length > 100) return false;
+
+        if (fontFamilyStr.Length < 1 || fontFamilyStr.Length > 100)
+            return false;
         return true;
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// HELPERS
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     public static SolidColorBrush GenerateBrush(string colour, double opacity)
     {
         return new SolidColorBrush(Color.Parse(colour), opacity);

@@ -49,8 +49,4 @@ public record ItemTheme(
 /// IMAGE THEME
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-public record ImageTheme (
-    double Size = 75,
-    double Radius = 10.0,
-    double Border = 10.0
-);
+public record ImageTheme(double Size = 75, double Radius = 10.0, double Border = 10.0);

@@ -18,13 +18,13 @@ public partial class MainWindow : Window
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// MAIN WINDOW CLASS
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     private int _selectedIndex;
-    
+
     public MainWindow(List<HyprWindow> windows)
     {
         InitializeComponent();
-     
+
         // Get the information about the windows in the hyprvoid workspace and add them to the VoidWindowStackPanel
         foreach (var window in windows)
         {
@@ -40,14 +40,14 @@ public partial class MainWindow : Window
         // Set the default selected index to 0
         _selectedIndex = 0;
         SetItemSelection(_selectedIndex, true);
-        
+
         Focus();
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// HELPERS
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     // Moves the selection by the given delta, wrapping around the list.
     private void Move(int delta)
     {
@@ -64,21 +64,21 @@ public partial class MainWindow : Window
     private void SetItemSelection(int index, bool isSelected)
     {
         // Assume that all items within the VoidWindowStackPanel are of type HyprWindowControl
-        
+
         // Check that the index is valid
         if (index < 0 || index >= VoidWindowStackPanel.Children.Count)
         {
             return;
         }
-        
+
         // Set the item to selected or unselected
-        (VoidWindowStackPanel.Children[index] as HyprWindowControl)?.SetSelected(isSelected);        
+        (VoidWindowStackPanel.Children[index] as HyprWindowControl)?.SetSelected(isSelected);
     }
-    
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// EVENTS
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     // Handles keyboard input to navigate and select items, or close the window.
     private void MainWindow_OnKeyDown(object? sender, KeyEventArgs e)
     {
@@ -112,25 +112,25 @@ public partial class MainWindow : Window
     {
         // Get the position of the mouse in relation to the VoidWindowStackPanel
         var position = e.GetPosition(VoidWindowStackPanel);
-        
+
         var numControls = VoidWindowStackPanel.Children.Count;
         for (var i = 0; i < numControls; i++)
         {
             // Determine which item is being hovered over by the mouse
             var control = VoidWindowStackPanel.Children[i];
-            
+
             // If the item is not the one the mouse is hovering over, skip to the next item
             if (!control.Bounds.Contains(position))
             {
                 continue;
             }
-            
+
             // If the item is already selected end search
             if (i == _selectedIndex)
             {
                 return;
             }
-                
+
             // Deselect current item and select the one the mouse is hovering over
             SetItemSelection(_selectedIndex, false);
             _selectedIndex = i;

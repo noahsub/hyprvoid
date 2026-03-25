@@ -34,10 +34,10 @@ public class App : Application
                 desktop.Shutdown();
                 return;
             }
-            
+
             desktop.MainWindow = new MainWindow(windows);
         }
-    
+
         base.OnFrameworkInitializationCompleted();
     }
 }

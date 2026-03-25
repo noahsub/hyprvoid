@@ -6,9 +6,9 @@
 // Copyright (C) 2026 noahsub <https://github.com/noahsub>
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-using Avalonia;
 using System;
 using System.Reflection;
+using Avalonia;
 using HyprVoid.Entities;
 using HyprVoid.Managers;
 
@@ -31,30 +31,29 @@ class Program
             var window = new HyprWindow(address, title, thumbnail);
             HyprWindowManager.Minimize(window);
         }
-        
         // Show usage
         else if (args.Contains("--help") || args.Contains("-h"))
         {
-            Console.WriteLine("""
-                              Usage: hyprvoid [OPTIONS]
+            Console.WriteLine(
+                """
+                Usage: hyprvoid [OPTIONS]
 
-                              Options:
-                                -h, --help        Show this help message
-                                -v, --version     Show version information
-                                -m, --minimize    Move the current window to the hyprvoid workspace
-                              """);
+                Options:
+                  -h, --help        Show this help message
+                  -v, --version     Show version information
+                  -m, --minimize    Move the current window to the hyprvoid workspace
+                """
+            );
         }
-        
         // Show version
         else if (args.Contains("--version") || args.Contains("-v"))
         {
-            var version = typeof(Program).Assembly
-                .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
-                .InformationalVersion;
+            var version = typeof(Program)
+                .Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+                ?.InformationalVersion;
             version = version?.Split('+')[0];
             Console.WriteLine($"hyprvoid version {version}");
         }
-
         // Start the application window selection UI
         else
         {
@@ -63,9 +62,6 @@ class Program
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.
-    public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
-            .UsePlatformDetect()
-            .WithInterFont()
-            .LogToTrace();
+    public static AppBuilder BuildAvaloniaApp() =>
+        AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().LogToTrace();
 }

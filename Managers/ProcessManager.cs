@@ -16,9 +16,9 @@ public static class ProcessManager
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// RUNNING COMMANDS
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-    
+
     // Runs a program with a given list of arguments with the option to return its output.
-    public static string RunCommand(string program, List<string> arguments, bool output=false)
+    public static string RunCommand(string program, List<string> arguments, bool output = false)
     {
         // No reason program should be invoking programs outside from this established set
         var allowedPrograms = new HashSet<string>() { "hyprctl", "hyprshot", "grim" };
@@ -26,7 +26,7 @@ public static class ProcessManager
         {
             return "";
         }
-        
+
         // Create process
         var process = new Process();
         process.StartInfo.FileName = program;
