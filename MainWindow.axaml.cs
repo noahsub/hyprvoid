@@ -8,10 +8,10 @@
 using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Input;
-using HyprVoid.Controls;
-using HyprVoid.Entities;
+using hyprvoid.Controls;
+using hyprvoid.Entities;
 
-namespace HyprVoid;
+namespace hyprvoid;
 
 public partial class MainWindow : Window
 {

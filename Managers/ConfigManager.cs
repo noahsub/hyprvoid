@@ -9,7 +9,7 @@ using System;
 using System.IO;
 using Newtonsoft.Json.Linq;
 
-namespace HyprVoid.Managers;
+namespace hyprvoid.Managers;
 
 public class ConfigManager
 {

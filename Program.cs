@@ -9,10 +9,10 @@
 using System;
 using System.Reflection;
 using Avalonia;
-using HyprVoid.Entities;
-using HyprVoid.Managers;
+using hyprvoid.Entities;
+using hyprvoid.Managers;
 
-namespace HyprVoid;
+namespace hyprvoid;
 
 class Program
 {

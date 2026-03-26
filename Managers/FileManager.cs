@@ -7,7 +7,7 @@
 
 using System.IO;
 
-namespace HyprVoid.Managers;
+namespace hyprvoid.Managers;
 
 public static class FileManager
 {

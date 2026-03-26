@@ -11,10 +11,10 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using HyprVoid.Entities;
-using HyprVoid.Managers;
+using hyprvoid.Entities;
+using hyprvoid.Managers;
 
-namespace HyprVoid.Controls;
+namespace hyprvoid.Controls;
 
 public partial class HyprWindowControl : UserControl
 {

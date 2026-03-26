@@ -8,10 +8,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HyprVoid.Entities;
+using hyprvoid.Entities;
 using Newtonsoft.Json.Linq;
 
-namespace HyprVoid.Managers;
+namespace hyprvoid.Managers;
 
 public static class HyprWindowManager
 {

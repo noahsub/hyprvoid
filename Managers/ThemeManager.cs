@@ -11,10 +11,10 @@ using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using HyprVoid.Entities;
+using hyprvoid.Entities;
 using Newtonsoft.Json.Linq;
 
-namespace HyprVoid.Managers;
+namespace hyprvoid.Managers;
 
 public static class ThemeManager
 {

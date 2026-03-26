@@ -5,7 +5,7 @@
 // Copyright (C) 2026 noahsub <https://github.com/noahsub>
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-namespace HyprVoid.Entities;
+namespace hyprvoid.Entities;
 
 public class HyprWindow(string address, string title, string thumbnail)
 {

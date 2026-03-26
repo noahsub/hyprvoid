@@ -8,9 +8,9 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using HyprVoid.Managers;
+using hyprvoid.Managers;
 
-namespace HyprVoid;
+namespace hyprvoid;
 
 public class App : Application
 {

@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HyprVoid", "HyprVoid.csproj", "{E216D95C-9D97-4E8D-AC4D-3D9AFB0D2518}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "hyprvoid", "hyprvoid.csproj", "{E216D95C-9D97-4E8D-AC4D-3D9AFB0D2518}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
