@@ -5,6 +5,7 @@ pkgdesc="A highly customizable window minimization manager built for Hyprland."
 arch=('x86_64')
 url="https://github.com/noahsub/hyprvoid"
 license=('BSD 3-Clause License')
+maintainer="noahsub <https://github.com/noahsub>"
 
 depends=('hyprland' 'grim')
 makedepends=('dotnet-sdk' 'patchelf')
@@ -13,18 +14,30 @@ source=("git+https://github.com/noahsub/hyprvoid.git")
 sha256sums=('SKIP')
 
 build() {
-  cd "$srcdir/hyprvoid"
+  cd "$srcdir/$pkgname"
 
+  # Build the release version of the project
   dotnet publish -c Release -r linux-x64 --self-contained true /p:PublishAot=true /p:StripSymbols=true /p:OptimizationPreference=Size /p:PublishSingleFile=true
 }
 
 package() {
-  cd "$srcdir/hyprvoid"
+  cd "$srcdir/$pkgname"
 
+  # Install executable
   install -Dm755 "bin/Release/net10.0/linux-x64/publish/hyprvoid" "$pkgdir/usr/bin/hyprvoid"
 
+  # Install libraries
   install -Dm644 "bin/Release/net10.0/linux-x64/publish/libHarfBuzzSharp.so" "$pkgdir/usr/lib/hyprvoid/libHarfBuzzSharp.so"
   install -Dm644 "bin/Release/net10.0/linux-x64/publish/libSkiaSharp.so" "$pkgdir/usr/lib/hyprvoid/libSkiaSharp.so"
   
+  # Set RPATH for the executable to find the libraries
   patchelf --set-rpath '$ORIGIN/../lib/hyprvoid' "$pkgdir/usr/bin/hyprvoid"
+  
+  # Install configuration files
+  install -Dm644 "Config/hyprvoid.conf" "$pkgdir/usr/share/hyprvoid/hyprvoid.conf"
+  install -Dm644 "Config/hyprvoid.json" "$pkgdir/usr/share/hyprvoid/hyprvoid.json"
+  mkdir -p "$pkgdir/usr/share/hyprvoid/Themes"
+  for theme in Themes/*; do
+      install -Dm644 "$theme" "$pkgdir/usr/share/hyprvoid/Themes/$(basename "$theme")"
+  done
 }
