@@ -140,7 +140,7 @@ public static class ThemeManager
         ApplySize("Window.Height", windowConfig["height"], DefaultTheme.Window.Height);
     }
 
-    public static void ApplyColour(
+    private static void ApplyColour(
         string resource,
         JToken? colour,
         JToken? opacity,
@@ -169,7 +169,7 @@ public static class ThemeManager
             Resources[resource] = GenerateBrush(fallbackColour, fallbackOpacity);
     }
 
-    public static void ApplySize(string resource, JToken? size, double fallbackSize)
+    private static void ApplySize(string resource, JToken? size, double fallbackSize)
     {
         // Assertions:
         // - fallbackSize is sourced directly from the default theme
@@ -181,7 +181,7 @@ public static class ThemeManager
             Resources[resource] = fallbackSize;
     }
 
-    public static void ApplyThickness(string resource, JToken? thickness, double fallbackThickness)
+    private static void ApplyThickness(string resource, JToken? thickness, double fallbackThickness)
     {
         // Assertions:
         // - fallbackThickness is sourced directly from the default theme
@@ -193,7 +193,7 @@ public static class ThemeManager
             Resources[resource] = new Thickness(fallbackThickness);
     }
 
-    public static void ApplyFontFamily(
+    private static void ApplyFontFamily(
         string resource,
         JToken? fontFamily,
         string fallbackFontFamily
@@ -209,7 +209,7 @@ public static class ThemeManager
             Resources[resource] = new FontFamily(fallbackFontFamily);
     }
 
-    public static void ApplyCornerRadius(
+    private static void ApplyCornerRadius(
         string resource,
         JToken? cornerRadius,
         double fallbackCornerRadius
@@ -228,13 +228,12 @@ public static class ThemeManager
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// VALIDATION
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    public static bool ValidateConfigName(string name)
+    private static bool ValidateConfigName(string name)
     {
         return ConfigNameRegex.IsMatch(name);
     }
 
-    public static bool ValidateColour(JToken? colour)
+    private static bool ValidateColour(JToken? colour)
     {
         if (colour is null)
             return false;
@@ -249,7 +248,7 @@ public static class ThemeManager
         return true;
     }
 
-    public static bool ValidateOpacity(JToken? opacity)
+    private static bool ValidateOpacity(JToken? opacity)
     {
         if (opacity is null)
             return false;
@@ -257,12 +256,12 @@ public static class ThemeManager
             return false;
         var opacityNumeric = opacity.Value<double>();
 
-        if (opacityNumeric < 0.0 || opacityNumeric > 1.0)
+        if (opacityNumeric is < 0.0 or > 1.0)
             return false;
         return true;
     }
 
-    public static bool ValidateSize(JToken? size)
+    private static bool ValidateSize(JToken? size)
     {
         if (size is null)
             return false;
@@ -270,12 +269,12 @@ public static class ThemeManager
             return false;
         var sizeNumeric = size.Value<double>();
 
-        if (sizeNumeric < 0.0 || sizeNumeric > 10000.0)
+        if (sizeNumeric is < 0.0 or > 10000.0)
             return false;
         return true;
     }
 
-    public static bool ValidateFontFamily(JToken? fontFamily)
+    private static bool ValidateFontFamily(JToken? fontFamily)
     {
         if (fontFamily is null)
             return false;
@@ -283,7 +282,7 @@ public static class ThemeManager
             return false;
         var fontFamilyStr = fontFamily.ToString();
 
-        if (fontFamilyStr.Length < 1 || fontFamilyStr.Length > 100)
+        if (fontFamilyStr.Length is < 1 or > 100)
             return false;
         return true;
     }
@@ -291,8 +290,7 @@ public static class ThemeManager
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     /// HELPERS
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-    public static SolidColorBrush GenerateBrush(string colour, double opacity)
+    private static SolidColorBrush GenerateBrush(string colour, double opacity)
     {
         return new SolidColorBrush(Color.Parse(colour), opacity);
     }

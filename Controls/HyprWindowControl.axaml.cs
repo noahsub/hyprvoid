@@ -67,8 +67,8 @@ public partial class HyprWindowControl : UserControl
 
         // Fill background with fallback values
         BackgroundRectangle.Fill = isSelected
-            ? (selectedBackground ?? Brushes.SlateGray)
-            : (unselectedBackground ?? Brushes.Black);
+            ? selectedBackground ?? Brushes.SlateGray
+            : unselectedBackground ?? Brushes.Black;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

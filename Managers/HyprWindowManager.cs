@@ -71,30 +71,30 @@ public static class HyprWindowManager
         var program = activeWindow["class"];
 
         // Return the title as a string or simply the empty string if it does not exist
-        return $"{(program?.ToString() ?? "")} - {title?.ToString() ?? ""}";
+        return $"{program?.ToString() ?? ""} - {title?.ToString() ?? ""}";
     }
 
     // Take a screenshot of the current window (hyprshot implementation).
-    [Obsolete(
-        "Use GetWindowThumbnail instead. Uses grim instead of hyprshot because it is much faster."
-    )]
-    public static string GetWindowThumbnailHyprshot(string windowAddress)
-    {
-        // Get the path to the OS' temporary directory
-        var tempPath = System.IO.Path.GetTempPath();
-
-        // Create the path to the window thumbnail based on its address
-        var thumbnailFileName = $"{windowAddress}.png";
-        var thumbnailFilePath = System.IO.Path.Combine(tempPath, thumbnailFileName);
-
-        // Capture the thumbnail using hyprshot
-        ProcessManager.RunCommand(
-            "hyprshot",
-            ["-m", "window", "-m", "active", "-s", "-o", tempPath, "-f", thumbnailFileName]
-        );
-
-        return thumbnailFilePath;
-    }
+    // [Obsolete(
+    //     "Use GetWindowThumbnail instead. Uses grim instead of hyprshot because it is much faster."
+    // )]
+    // public static string GetWindowThumbnailHyprshot(string windowAddress)
+    // {
+    //     // Get the path to the OS' temporary directory
+    //     var tempPath = System.IO.Path.GetTempPath();
+    //
+    //     // Create the path to the window thumbnail based on its address
+    //     var thumbnailFileName = $"{windowAddress}.png";
+    //     var thumbnailFilePath = System.IO.Path.Combine(tempPath, thumbnailFileName);
+    //
+    //     // Capture the thumbnail using hyprshot
+    //     ProcessManager.RunCommand(
+    //         "hyprshot",
+    //         ["-m", "window", "-m", "active", "-s", "-o", tempPath, "-f", thumbnailFileName]
+    //     );
+    //
+    //     return thumbnailFilePath;
+    // }
 
     // Take a screenshot of the current window (grim implementation)
     public static string GetWindowThumbnail(string windowAddress)
@@ -171,7 +171,7 @@ public static class HyprWindowManager
             var workspaceName = client["workspace"]?["name"]?.ToString() ?? "";
 
             // If not the hyprvoid workspace continue
-            if (workspaceName == "" || workspaceName != "special:hyprvoid")
+            if (workspaceName is "" or not "special:hyprvoid")
             {
                 continue;
             }

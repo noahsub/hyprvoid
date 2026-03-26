@@ -21,7 +21,7 @@ public static class ProcessManager
     public static string RunCommand(string program, List<string> arguments, bool output = false)
     {
         // No reason program should be invoking programs outside from this established set
-        var allowedPrograms = new HashSet<string>() { "hyprctl", "hyprshot", "grim" };
+        var allowedPrograms = new HashSet<string> { "hyprctl", "grim" };
         if (!allowedPrograms.Contains(program))
         {
             return "";
