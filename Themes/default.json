@@ -1,0 +1,27 @@
+{
+  "window": {
+    "background": "#1a1b1f",
+    "opacity": 1.0,
+    "radius": 10.0,
+    "border": 20.0,
+    "width": 500.0,
+    "height": 600.0
+  },
+  "item": {
+    "background": "#24252b",
+    "background_opacity": 1.0,
+    "selected_background": "#2f3138",
+    "selected_background_opacity": 1.0,
+    "foreground": "#ffffff",
+    "selected_foreground": "#c0c0ff",
+    "radius": 10.0,
+    "spacing": 10.0,
+    "font_family": "",
+    "font_size": 14
+  },
+  "image": {
+    "size": 75,
+    "radius": 10.0,
+    "border": 10.0
+  }
+}

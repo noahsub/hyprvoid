@@ -36,13 +36,14 @@ public record WindowTheme(
 public record ItemTheme(
     string Background = "#24252b",
     double BackgroundOpacity = 1.0,
-    string SelectedBackground = "#708090",
+    string SelectedBackground = "#2f3138",
     double SelectedBackgroundOpacity = 1.0,
     string Foreground = "#ffffff",
+    string SelectedForeground = "#c0c0ff",
     double Radius = 10.0,
     double Spacing = 10.0,
     string FontFamily = Avalonia.Media.FontFamily.DefaultFontFamilyName,
-    double FontSize = 12
+    double FontSize = 14
 );
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
