@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="Assets/hyprvoid.png" alt="Icon" WIDTH="256" height="256">
+  <img src="Assets/hyprvoid_low_res.png" alt="Icon" WIDTH="256" height="256">
 </p>
 
 <p align="center">
