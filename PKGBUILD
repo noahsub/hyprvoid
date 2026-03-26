@@ -7,7 +7,7 @@ url="https://github.com/noahsub/hyprvoid"
 license=('BSD 3-Clause License')
 
 depends=('hyprland' 'grim')
-makedepends=('dotnet-sdk')
+makedepends=('dotnet-sdk' 'patchelf')
 
 source=("git+https://github.com/noahsub/hyprvoid.git")
 sha256sums=('SKIP')
@@ -25,4 +25,6 @@ package() {
 
   install -Dm644 "bin/Release/net10.0/linux-x64/publish/libHarfBuzzSharp.so" "$pkgdir/usr/lib/hyprvoid/libHarfBuzzSharp.so"
   install -Dm644 "bin/Release/net10.0/linux-x64/publish/libSkiaSharp.so" "$pkgdir/usr/lib/hyprvoid/libSkiaSharp.so"
+  
+  patchelf --set-rpath '$ORIGIN/../lib/hyprvoid' "$pkgdir/usr/bin/hyprvoid"
 }
