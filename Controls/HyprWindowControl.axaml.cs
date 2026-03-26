@@ -60,6 +60,7 @@ public partial class HyprWindowControl : UserControl
     // Set the background colour of the control to indicate if it is selected or not.
     public void SetSelected(bool isSelected)
     {
+        // Set background colour based on selection
         var selectedBackground = (IBrush?)
             Avalonia.Application.Current?.Resources["Item.SelectedBackground"];
         var unselectedBackground = (IBrush?)
@@ -69,6 +70,16 @@ public partial class HyprWindowControl : UserControl
         BackgroundRectangle.Fill = isSelected
             ? selectedBackground ?? Brushes.SlateGray
             : unselectedBackground ?? Brushes.Black;
+        
+        // Set foreground colour based on selection
+        var selectedForeground = (IBrush?)
+            Avalonia.Application.Current?.Resources["Item.SelectedForeground"];
+        var unselectedForeground = (IBrush?)
+            Avalonia.Application.Current?.Resources["Item.Foreground"];
+        
+        Title.Foreground = isSelected
+            ? selectedForeground ?? Brushes.White
+            : unselectedForeground ?? Brushes.White;
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -84,16 +95,12 @@ public partial class HyprWindowControl : UserControl
     // Highlight the control if the pointer enters it.
     private void InputElement_OnPointerEntered(object? sender, PointerEventArgs e)
     {
-        // var selectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.SelectedBackground"];
-        // BackgroundRectangle.Fill = selectedBackground;
         SetSelected(true);
     }
 
     // Remove highlight from the control if the pointer exits it.
     private void InputElement_OnPointerExited(object? sender, PointerEventArgs e)
     {
-        // var unselectedBackground = (IBrush?)Avalonia.Application.Current?.Resources["Item.Background"];
-        // BackgroundRectangle.Fill = unselectedBackground;
         SetSelected(false);
     }
 }

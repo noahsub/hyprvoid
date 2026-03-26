@@ -119,6 +119,13 @@ public static class ThemeManager
             DefaultTheme.Item.Foreground,
             1.0
         );
+        ApplyColour(
+            "Item.SelectedForeground",
+            itemConfig["selected_foreground"],
+            null,
+            DefaultTheme.Item.SelectedForeground,
+            1.0
+        );
         ApplySize("Item.Radius", itemConfig["radius"], DefaultTheme.Item.Radius);
         ApplySize("Item.Spacing", itemConfig["spacing"], DefaultTheme.Item.Spacing);
         ApplyFontFamily("Item.FontFamily", itemConfig["font_family"], DefaultTheme.Item.FontFamily);
