@@ -5,6 +5,7 @@
 // Copyright (C) 2026 noahsub <https://github.com/noahsub>
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using Avalonia.Controls;
@@ -27,18 +28,20 @@ public partial class HyprWindowControl : UserControl
         HyprWindow = window;
         InitializeComponent();
         Title.Text = window.Title;
-
-        // Ensure the thumbnail file exists before trying to load it
-        if (!File.Exists(window.Thumbnail))
-        {
-            return;
-        }
         
         // Open the image as a stream and decode it to a lower width to reduce memory usage
-        using var stream = File.OpenRead(window.Thumbnail);
-        var imageSize = Avalonia.Application.Current?.Resources["Image.Size"] as double? ?? 200;
-        var thumbnailBitmap = Bitmap.DecodeToWidth(stream, (int)imageSize);
-        Thumbnail.Source = thumbnailBitmap;
+        try
+        {
+            using var stream = File.OpenRead(window.Thumbnail);
+            var imageSize = Avalonia.Application.Current?.Resources["Image.Size"] as double? ?? 200;
+            var thumbnailBitmap = Bitmap.DecodeToWidth(stream, (int)imageSize);
+            Thumbnail.Source = thumbnailBitmap;
+        }
+
+        catch (Exception)
+        {
+            //Image could not be loaded 
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

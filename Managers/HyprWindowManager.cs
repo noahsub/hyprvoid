@@ -105,12 +105,6 @@ public static class HyprWindowManager
 
         // Create the path to the window thumbnail based on its address
         var thumbnailFilePath = System.IO.Path.Combine(tempPath, $"{windowAddress}.png");
-        
-        // If the image does not exist simply return empty string
-        if (!File.Exists(thumbnailFilePath))
-        {
-            return "";
-        }
 
         // Get active windows from Hyprland
         var output = ProcessManager.RunCommand("hyprctl", ["clients", "-j"], true);
