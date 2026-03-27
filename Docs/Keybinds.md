@@ -21,7 +21,7 @@ bind = ALT, TAB, exec, hyprvoid
 # Minimize the currently focused window
 bind = $mainMod, B, exec, hyprvoid --minimize
 ```
-To customize the keybinds, please review the [Hyprland Binds](https://wiki.hypr.land/Configuring/Binds/) documentation and make the necessary edits to the `hyprvoid.conf` file. The changes should take effect immediately after saving the file. If for some reason the changes do not take effect, you can try reloading [Hyprland](https://hypr.land/) with the following command:
+To customize the keybinds, please review the [Hyprland Binds](https://wiki.hypr.land/Configuring/Binds/) documentation and make the necessary edits to the `hyprvoid.conf` file. The changes should take effect immediately after saving the file. If, for some reason, the changes do not take effect, you can try reloading [Hyprland](https://hypr.land/) with the following command:
 ```bash
 hyprctl reload
 ```

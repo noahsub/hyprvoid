@@ -1,5 +1,5 @@
 # Configuration
-Ensure that you have installed Hyprvoid using the [Quick Start](../README.md) one of the methods described in the [Installation](Installation.md) documentation before proceeding with the steps below.
+Ensure that you have installed Hyprvoid using the [Quick Start](../README.md) or one of the methods described in the [Installation](Installation.md) documentation before proceeding with the steps below.
 
 ## Copy Files
 If you have installed Hyprvoid from the AUR or used the PKGBUILD file from the GitHub repository, the configuration files should already be copied to `/user/share/hyprvoid`. **These files must be copied to your `~/.config` directory**. This can be done with the following command:

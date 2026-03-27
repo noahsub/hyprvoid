@@ -13,7 +13,7 @@ makepkg -si
 ```
 
 ## Compiling from Source
-First you need to ensure that the dependencies required for building and running Hyprvoid are installed on your system.
+First, you need to ensure that the dependencies required for building and running Hyprvoid are installed on your system.
 ```bash
 # Instructions written for Arch Linux, please adapt for your distribution as necessary.
 

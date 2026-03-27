@@ -18,7 +18,7 @@ windowrule {
     focus_on_activate = on                  # Focus this window automatically when it appears
 }
 ```
-To customize the window rule, please review the [Hyprland Window Rules](https://wiki.hypr.land/Configuring/Window-Rules/) documentation and make the necessary edits to the `hyprvoid.conf` file. The changes should take effect immediately after saving the file. If for some reason the changes do not take effect, you can try reloading [Hyprland](https://hypr.land/) with the following command:
+To customize the window rule, please review the [Hyprland Window Rules](https://wiki.hypr.land/Configuring/Window-Rules/) documentation and make the necessary edits to the `hyprvoid.conf` file. The changes should take effect immediately after saving the file. If, for some reason, the changes do not take effect, you can try reloading [Hyprland](https://hypr.land/) with the following command:
 ```bash
 hyprctl reload
 ```
