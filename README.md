@@ -19,165 +19,35 @@
 A highly customizable window minimization manager built for Hyprland. Quickly minimize windows by sending them to the void and restore them when needed.
 </p>
 
-### How Does It Work?
-Hyprvoid works by moving windows to a dedicated workspace (`special:hyprvoid`) and allows you to restore them to your current workspace.
-
-| Command               | Description                                             | Default Keybind   |
-|-----------------------|---------------------------------------------------------|------------------|
-| `hyprvoid --minimize` | Minimizes the current window                            | `SUPER + B`      |
-| `hyprvoid`            | Brings up the selection UI to restore minimized windows | `ALT + TAB`       |
-
-These two options can be bound to key combinations of your choosing within your `~/.config/hyprvoid/hyprvoid.conf` file.
-
-### Who Is This For?
-This tool is designed for [Hyprland](https://hypr.land/) users who desire the familiar functionality of minimizing and restoring windows, typically found in traditional desktop environments.
-
-## Installation
-
-### Arch Linux
-If you are running an Arch-based system, the easiest way to install Hyprvoid is through the AUR:
+## Quick Start
+Install Hyprvoid from the AUR if you are on Arch Linux.
 ```bash
 yay -S hyprvoid
 ```
-Alternatively, you can install by cloning the GitHub repository.
-```bash
-git clone https://github.com/noahsub/hyprvoid.git
-cd hyprvoid
-makepkg -si
-```
-
-### Other Systems
-If you are not on an Arch-based system or prefer to compile manually, you can build Hyprvoid from source following the instructions here.
-
-## Configuration
-### Copy Files
-**After installing Hyprvoid, you should copy the configurations files to your `~/.config` directory. You can do this with the following command:**
+Copy the configuration files to your home `.config` directory.
 ```bash
 cp -r /usr/share/hyprvoid ~/.config/
 ```
-
-### Hyprland Integration
-Since [Hyprland](https://hypr.land/) is a Wayland compositor, applications don’t have direct control over features such as window positioning or screen coordinates. Instead, this is handled by the compositor itself. To allow Hyprvoid to function and render optimally, you need to include its window rule and keybind configuration in your [Hyprland config](https://wiki.hypr.land/Configuring/Start/) config.
-
-Append the following line to your `hyprland.conf` (typically located at `~/.config/hypr/hyprland.conf`):
-```conf
+Add the following line to your hyprland configuration typically located at `~/.config/hypr/hyprland.conf` so that Hyprvoid functions and renders as intended.
+```bash
 source = ~/.config/hyprvoid/hyprvoid.conf
 ```
->Hyprvoid can run without this step, but some features (like proper window placement and keybinds) will not work as intended.
+Hyprvoid should now be up and running. The default keybinds to minimize and restore windows are listed below:
 
-### Default Keybinds
-By default, Hyprvoid uses the following keybinds:
+| Keybind     | Action                                                       | Command               |
+|-------------|--------------------------------------------------------------|------------------------|
+| SUPER + B   | Minimize the focused window                                  | `hyprctl --minimize`  |
+| ALT + TAB   | Bring up the selection UI to restore minimized windows       | `hyprctl`             |
 
-| Key Combination | Action                                            |
-|-----------------|---------------------------------------------------|
-| `ALT + TAB`     | Open the Hyprvoid selection UI to restore windows |
-| `SUPER + B`     | Minimize the current window                       |
-
-### Window Rule and Keybind Customization
-All keybinds and window rules are fully customizable in
-```
-~/.config/hyprvoid/hyprvoid.conf
-```
-
-### Source Compile Configuration
-If you compiled Hyprvoid manually, you will need to copy the configuration files yourself into ~/.config.
-Your directory structure should look like this:
-```text
-~/.config
-├── hyprvoid
-│   ├── hyprvoid.conf
-│   ├── hyprvoid.json
-│   └── themes
-```
-
-## Themes
-Hyprvoid supports fully customizable user themes.
-### Create a Theme
-To create a theme, add a `.json` file to the themes directory (`~/.config/hyprvoid/themes/`).
-
-You can use the default template, as shown below, as a starting point and modify it to customize nearly every aspect of the UI. Several preinstalled themes are also included in this directory for reference.
-```json
-{
-  "window": {
-    "background": "#1a1b1f",
-    "opacity": 1.0,
-    "radius": 10.0,
-    "border": 20.0,
-    "width": 500.0,
-    "height": 600.0
-  },
-  "item": {
-    "background": "#24252b",
-    "background_opacity": 1.0,
-    "selected_background": "#2f3138",
-    "selected_background_opacity": 1.0,
-    "foreground": "#ffffff",
-    "selected_foreground": "#c0c0ff",
-    "radius": 10.0,
-    "spacing": 10.0,
-    "font_family": "",
-    "font_size": 14
-  },
-  "image": {
-    "size": 75,
-    "radius": 10.0,
-    "border": 10.0
-  }
-}
-```
-###  Selecting a Theme
-The active theme is defined in `~/.config/hyprvoid/hyprvoid.json`.
-To apply a theme, set the theme field to the file name without the `.json` extension as shown below:
-```json
-{
-  "theme": "my-theme"
-}
-```
-
-## Compiling from Source
-### Install Dependencies for Build and Application 
-```bash
-# Instructions written for Arch Linux, please adapt for your distribution as necessary.
-
-# Install .NET SDK >= 10.0
-# Follow instructions here: https://dotnet.microsoft.com/en-us/download/dotnet/10.0
-sudo pacman -S dotnet-sdk
-# Install patchelf
-sudo pacman -S patchelf
-# Install hyprland (if not already installed)
-sudo pacman -S hyprland
-# Install grim
-sudo pacman -S grim
-```
-
-### Generate Executable
-```bash
-git clone https://github.com/noahsub/hyprvoid.git
-cd hyprvoid
-chmod +x publish.sh
-./publish
-```
-
-### Deploy Hyprvoid Executable
-```bash
-# Create directory for hyprvoid libraries
-sudo mkdir -p /usr/lib/hyprvoid
-
-# Copy the executable
-sudo cp "bin/Release/net10.0/linux-x64/publish/hyprvoid" /usr/bin/hyprvoid
-sudo chmod 755 /usr/bin/hyprvoid
-
-# Copy the libraries
-sudo cp "bin/Release/net10.0/linux-x64/publish/libHarfBuzzSharp.so" /usr/lib/hyprvoid/
-sudo chmod 644 /usr/lib/hyprvoid/libHarfBuzzSharp.so
-sudo cp "bin/Release/net10.0/linux-x64/publish/libSkiaSharp.so" /usr/lib/hyprvoid/
-sudo chmod 644 /usr/lib/hyprvoid/libSkiaSharp.so
-
-# Set the RPATH of the executable so that it can find the libraries
-sudo patchelf --set-rpath '$ORIGIN/../lib/hyprvoid' /usr/bin/hyprvoid
-```
-### Configuring
-See the configuration section above.
+## Documentation
+Further documentation describing installation, customization, and usage can be found below: in the Docs folder
+- [Installation](Docs/Installation.md)
+- [Configuration](Docs/Configuration.md)
+    - [Keybinds](Docs/Keybinds.md)
+    - [Themes](Docs/Themes.md)
+    - [Window Rules](Docs/WindowRules.md)
+- [Contributing](Docs/Contributing.md)
+- [Reporting Issues](Docs/ReportingIssues.md)
 
 ## Gallery
 
@@ -186,4 +56,3 @@ See the configuration section above.
   <img src="Assets/Images/screenshot1.png" alt="Icon">
   <img src="Assets/Images/screenshot2.png" alt="Icon">
 </p>
-
