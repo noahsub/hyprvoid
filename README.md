@@ -28,7 +28,7 @@ Copy the configuration files to your home `.config` directory.
 ```bash
 cp -r /usr/share/hyprvoid ~/.config/
 ```
-Add the following line to your hyprland configuration typically located at `~/.config/hypr/hyprland.conf` so that Hyprvoid functions and renders as intended.
+Add the following line to your [Hyprland](https://hypr.land/) configuration typically located at `~/.config/hypr/hyprland.conf`, so that Hyprvoid functions and renders as intended.
 ```bash
 source = ~/.config/hyprvoid/hyprvoid.conf
 ```
@@ -40,7 +40,7 @@ Hyprvoid should now be up and running. The default keybinds to minimize and rest
 | ALT + TAB   | Bring up the selection UI to restore minimized windows       | `hyprctl`             |
 
 ## Documentation
-Further documentation describing installation, customization, and usage can be found below: in the Docs folder
+Further documentation describing installation, customization, and usage can be found below:
 - [Installation](Docs/Installation.md)
 - [Configuration](Docs/Configuration.md)
     - [Keybinds](Docs/Keybinds.md)
