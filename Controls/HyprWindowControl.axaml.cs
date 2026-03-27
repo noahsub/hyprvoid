@@ -27,6 +27,13 @@ public partial class HyprWindowControl : UserControl
         HyprWindow = window;
         InitializeComponent();
         Title.Text = window.Title;
+
+        // Ensure the thumbnail file exists before trying to load it
+        if (!File.Exists(window.Thumbnail))
+        {
+            return;
+        }
+        
         // Open the image as a stream and decode it to a lower width to reduce memory usage
         using var stream = File.OpenRead(window.Thumbnail);
         var imageSize = Avalonia.Application.Current?.Resources["Image.Size"] as double? ?? 200;
