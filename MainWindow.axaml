@@ -28,5 +28,15 @@
                 Spacing="{DynamicResource Item.Spacing}"
                 x:Name="VoidWindowStackPanel" />
         </ScrollViewer>
+        <Label
+            Content="No minimized windows found"
+            FontFamily="{DynamicResource Item.FontFamily}"
+            FontSize="{DynamicResource Item.FontSize}"
+            Foreground="{DynamicResource Item.Foreground}"
+            HorizontalAlignment="Center"
+            IsEnabled="False"
+            IsVisible="False"
+            VerticalAlignment="Center"
+            x:Name="NoticeLabel" />
     </Grid>
 </Window>

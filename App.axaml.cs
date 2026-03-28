@@ -29,20 +29,6 @@ public class App : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var windows = HyprWindowManager.GetVoidWindows();
-
-            // If there are no minimized window, then safely schedule application shutdown
-            if (windows.Count == 0)
-            {
-                Avalonia.Threading.Dispatcher.UIThread.Post(
-                    () =>
-                    {
-                        desktop.Shutdown();
-                    },
-                    Avalonia.Threading.DispatcherPriority.Background
-                );
-                return;
-            }
-
             desktop.MainWindow = new MainWindow(windows);
         }
 

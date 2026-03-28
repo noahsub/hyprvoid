@@ -57,7 +57,14 @@ class Program
         // Start the application window selection UI
         else
         {
-            BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            // If no other instance of Hyprvoid's UI is running we can start the application, otherwise exit
+            var tempDirPath = System.IO.Path.GetTempPath();
+            var lockFilePath = System.IO.Path.Combine(tempDirPath, "hyprvoid.lock");
+            if (!FileManager.FileLocked(lockFilePath))
+            {
+                BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            }
+            System.Environment.Exit(0);
         }
     }
 

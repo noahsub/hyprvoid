@@ -26,23 +26,23 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
+        // If there are no windows in the hyprvoid workspace, close the main window.
+        if (windows.Count == 0)
+        {
+            NoticeLabel.IsEnabled = true;
+            NoticeLabel.IsVisible = true;
+            return;
+        }
+        
         // Get the information about the windows in the hyprvoid workspace and add them to the VoidWindowStackPanel
         foreach (var window in windows)
         {
             VoidWindowStackPanel.Children.Add(new HyprWindowControl(window));
         }
 
-        // If there are no windows in the hyprvoid workspace, close the main window.
-        if (windows.Count == 0)
-        {
-            Close();
-        }
-
         // Set the default selected index to 0
         _selectedIndex = 0;
         SetItemSelection(_selectedIndex, true);
-
-        Focus();
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
