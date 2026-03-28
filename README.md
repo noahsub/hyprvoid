@@ -26,7 +26,7 @@ yay -S hyprvoid
 ```
 Copy the configuration files to your home `.config` directory.
 ```bash
-cp -r /usr/share/hyprvoid ~/.config/
+cp -r /usr/share/hyprvoid ~/.config/hyprvoid
 ```
 Add the following line to your [Hyprland](https://hypr.land/) configuration, typically located at `~/.config/hypr/hyprland.conf`, so that Hyprvoid functions and renders as intended.
 ```bash
