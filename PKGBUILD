@@ -20,7 +20,7 @@ makedepends=(
 )
 
 # Source code from the specific version tag in the repository
-source=("git+https://github.com/noahsub/hyprvoid.git#v${pkgver}")
+source=("git+https://github.com/noahsub/hyprvoid.git#refs/tags/v${pkgver}")
 sha256sums=('SKIP')
 
 # Build the project
