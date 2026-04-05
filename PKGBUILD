@@ -5,7 +5,7 @@ pkgrel=1
 pkgdesc="A highly customizable window minimization manager built for Hyprland."
 arch=('x86_64')
 url="https://github.com/noahsub/hyprvoid"
-license=('BSD 3-Clause License')
+license=('BSD-3-Clause')
 
 # Runtime dependencies
 depends=(
