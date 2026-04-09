@@ -11,6 +11,7 @@
     Topmost="True"
     Width="{DynamicResource Window.Width}"
     WindowStartupLocation="CenterScreen"
+    WindowState="FullScreen"
     d:DesignHeight="600"
     d:DesignWidth="500"
     mc:Ignorable="d"
