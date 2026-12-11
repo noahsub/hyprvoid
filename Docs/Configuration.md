@@ -28,9 +28,14 @@ Regardless of your installation method, your directory structure should now look
 
 
 ## Hyprland Integration
-Since [Hyprland](https://hypr.land/) is a [Wayland](https://wayland.freedesktop.org/) compositor, applications don’t have direct control over features such as window positioning or screen coordinates. Instead, this is handled by the compositor itself. To allow Hyprvoid to function and render optimally, you need to include its window rule and keybind configuration in your [Hyprland config](https://wiki.hypr.land/Configuring/Start/).
+Since [Hyprland](https://hypr.land/) is a [Wayland](https://wayland.freedesktop.org/) compositor, applications don’t have direct control over features such as window positioning or screen coordinates. Instead, this is handled by the compositor itself. To allow Hyprvoid to function and render optimally, you need to include its window rule and keybind configuration in your [Hyprland config](https://wiki.hypr.land/configuring/).
 
-Append the following line to your `hyprland.conf` (typically located at `~/.config/hypr/hyprland.conf`):
+Append the following line to your `hyprland.lua` (typically located at `~/.config/hypr/hyprland.lua`):
+```lua
+dofile("~/.config/hyprvoid/hyprvoid.lua")
+```
+
+Should you be on an older version of [Hyprland](https://hypr.land/) that supports `.conf` configuration files, append the following line to your `hyprland.conf` (typically located at `~/.config/hypr/hyprland.conf`):
 ```conf
 source = ~/.config/hyprvoid/hyprvoid.conf
 ```
