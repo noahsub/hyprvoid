@@ -1,6 +1,6 @@
 # Maintainer: noahsub <https://github.com/noahsub>
 pkgname=hyprvoid
-pkgver=1.0.0
+pkgver=1.1.0
 pkgrel=1
 pkgdesc="A highly customizable window minimization manager built for Hyprland."
 arch=('x86_64')
@@ -45,6 +45,7 @@ package(){
     
     # Install configuration files
     install -Dm644 "Config/hyprvoid.conf" "$pkgdir/usr/share/hyprvoid/hyprvoid.conf"
+    install -Dm644 "Config/hyprvoid.lua" "$pkgdir/usr/share/hyprvoid/hyprvoid.lua"
     install -Dm644 "Config/hyprvoid.json" "$pkgdir/usr/share/hyprvoid/hyprvoid.json"
     mkdir -p "$pkgdir/usr/share/hyprvoid/themes"
     for theme in Themes/*; do
