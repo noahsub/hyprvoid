@@ -4,7 +4,7 @@ Ensure that you have installed Hyprvoid using the [Quick Start](../README.md) or
 ## Copy Files
 If you have installed Hyprvoid from the AUR or used the PKGBUILD file from the GitHub repository, the configuration files should already be copied to `/user/share/hyprvoid`. **These files must be copied to your `~/.config` directory**. This can be done with the following command:
 ```bash
-cp -r /usr/share/hyprvoid ~/.config/hyprvoid
+cp -r /usr/share/hyprvoid/. ~/.config/hyprvoid/
 ```
 Otherwise, if you have compiled Hyprvoid from source, you will **need to copy the configuration files yourself into the `~/.config` directory**. Assuming you are in the root of the cloned repository, you can do this with the following command:
 ```bash
