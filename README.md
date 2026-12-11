@@ -28,10 +28,16 @@ Copy the configuration files to your home `.config` directory.
 ```bash
 cp -r /usr/share/hyprvoid ~/.config/hyprvoid
 ```
-Add the following line to your [Hyprland](https://hypr.land/) configuration, typically located at `~/.config/hypr/hyprland.conf`, so that Hyprvoid functions and renders as intended.
-```bash
+Append the following line to your `hyprland.lua` (typically located at `~/.config/hypr/hyprland.lua`):
+```lua
+dofile("/home/noahsub/.config/hyprvoid/hyprvoid.lua")
+```
+Should you be on an older version of [Hyprland](https://hypr.land/) that supports `.conf` configuration files, append the following line to your `hyprland.conf` (typically located at `~/.config/hypr/hyprland.conf`):
+```conf
 source = ~/.config/hyprvoid/hyprvoid.conf
 ```
+_If the Hyprvoid configuration isn't properly imported in the [Hyprland](https://hypr.land/) configuration, it may not render as expected._
+
 Hyprvoid should now be up and running. The default keybinds to minimize and restore windows are listed below:
 
 | Keybind     | Action                                                       | Command               |

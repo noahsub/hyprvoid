@@ -131,14 +131,17 @@ public static class HyprWindowManager
 
         return thumbnailFilePath;
     }
-
+    
     // Minimize the current window by sending it to the hyprvoid workspace.
     public static void Minimize(HyprWindow window)
     {
         var address = window.Address;
         ProcessManager.RunCommand(
             "hyprctl",
-            ["dispatch", "movetoworkspacesilent", $"special:hyprvoid,address:{address}"]
+            [
+                "dispatch",
+                $"hl.dsp.window.move({{ workspace = 'special:hyprvoid', follow = false, window = 'address:{address}' }})"
+            ]
         );
     }
 
@@ -152,7 +155,10 @@ public static class HyprWindowManager
         var address = window.Address;
         ProcessManager.RunCommand(
             "hyprctl",
-            ["dispatch", "movetoworkspace", $"+0,address:{address}"]
+            [
+                "dispatch",
+                $"hl.dsp.window.move({{ workspace = hl.get_active_workspace(), window = 'address:{address}' }})"
+            ]
         );
     }
 
